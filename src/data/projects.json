@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Blogify",
+    "imageSrc": "projects/project.png",
+    "description": "A blogging website built with Node.js, Express, and EJS, where users can write and post blogs, enhanced with smooth CSS animations for an engaging experience.",
+    "skills": ["React", "Express", "Node"],
+    "demo": "https://www.example.com",
+    "source": "https://github.com/05aditiS/Blogify.git",
+    "category": "Fullstack"
+  },
+  {
+    "title": "Apple-clone",
+    "imageSrc": "projects/project.png",
+    "description": "An Apple website clone built with modern web technologies, replicating Apple’s sleek design and smooth user experience.",
+    "skills": ["React", "Three.js"],
+    "demo": "https://www.example.com",
+    "source": "https://github.com/05aditiS/apple-clone.git",
+    "category": "Frontend"
+  },
+  {
+    "title": "LexVision",
+    "imageSrc": "projects/project.png",
+    "description": "LexVision is a legal-tech project designed to simplify law through accessible tools, research, and innovative digital solutions.",
+    "skills": ["Figma"],
+    "demo": "https://www.example.com",
+    "source": "https://www.figma.com/design/QahgQoxdJwAE2AaXto4IXJ/LexVision?node-id=0-1&p=f&t=a4met8cIOvYzxjty-0",
+    "category": "UI/UX"
+  }
+]

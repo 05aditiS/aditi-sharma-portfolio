@@ -1,0 +1,117 @@
+@import "../../vars.css";
+
+/* === Container Layout === */
+.container {
+  color: var(--color-text);
+  margin-top: 120px;
+  background-color: var(--color-bg);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100vw;
+  padding: 60px 10%;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* === Heading & Text === */
+.text h2 {
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+  animation: fadeInUp 1s ease-out;
+}
+
+.text p {
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: #cccccc;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+/* === Links List === */
+.links {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  gap: 22px;
+  animation: fadeInUp 1.4s ease-out;
+}
+
+/* === Link Item === */
+.link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: transform 0.3s ease;
+}
+
+.link:hover {
+  transform: translateX(8px);
+}
+
+/* === Link Text === */
+.link a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.link a:hover {
+  color: var(--color-primary);
+}
+
+/* === Icon Styling === */
+.link img {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s ease;
+}
+
+.link:hover img {
+  transform: scale(1.2);
+}
+
+/* === Animations === */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Mobile Responsive === */
+@media screen and (max-width: 830px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 5%;
+  }
+
+  .text {
+    text-align: center;
+  }
+
+  .text h2 {
+    font-size: 48px;
+  }
+
+  .text p {
+    font-size: 20px;
+  }
+
+  .links {
+    align-items: center;
+  }
+}
