@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./TechStack.module.css";
+import styles from "./Techstack.module.css";
 
 // Replace with your actual image imports
 import html from "../../../assets/skills/html.png";
