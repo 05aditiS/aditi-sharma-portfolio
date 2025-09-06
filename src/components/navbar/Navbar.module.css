@@ -17,9 +17,11 @@
   color: var(--color-text);
 }
 
-
 .menuBtn {
   display: none;
+  width: 32px;   /* set a default size */
+  height: 32px;
+  object-fit: contain; /* maintain proportions */
 }
 
 .menu {
@@ -57,6 +59,8 @@
   .menuBtn {
     display: block;
     cursor: pointer;
+    width: 28px;   /* smaller for mobile */
+    height: 28px;
   }
 
   .menuItems {
