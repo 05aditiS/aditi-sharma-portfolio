@@ -1,14 +1,16 @@
 import React, { useRef, useState } from "react";
+import { Github, ExternalLink, CheckCircle } from "lucide-react";
 import styles from "./ProjectCard.module.css";
-import project from "../../../assets/projects/project.png";
 
 export const ProjectCard = ({
-  project: { title, imageSrc, description, skills, demo, source },
+  project: { title, description, skills, features, demo, source },
 }) => {
   const cardRef = useRef(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [hovered, setHovered] = useState(false);
 
   const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     setMousePos({
       x: e.clientX - rect.left,
@@ -20,33 +22,63 @@ export const ProjectCard = ({
     <div
       className={styles.container}
       onMouseMove={handleMouseMove}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       ref={cardRef}
     >
       <div
         className={styles.cursorTrail}
-        style={{ left: `${mousePos.x}px`, top: `${mousePos.y}px` }}
+        style={{
+          left: `${mousePos.x}px`,
+          top: `${mousePos.y}px`,
+          opacity: hovered ? 1 : 0,
+        }}
       />
-      <img
-        src={project}
-        alt={`Image of ${title}`}
-        className={styles.image}
-      />
-      <h3 className={styles.title}>{title}</h3>
-      <p className={styles.description}>{description}</p>
-      <ul className={styles.skills}>
-        {skills.map((skill, id) => (
-          <li key={id} className={styles.skill}>
-            {skill}
-          </li>
-        ))}
-      </ul>
-      <div className={styles.links}>
-        <a href={demo} className={styles.link}>
-          Demo
-        </a>
-        <a href={source} className={styles.link}>
-          Source
-        </a>
+      
+      {/* High-tech header tab */}
+      <div className={styles.visualHeader}>
+        <div className={styles.innerHeader}>
+          <span className={styles.dotIndicator} />
+          <span className={styles.categoryBadge}>{skills[0] || "Code"} Project</span>
+        </div>
+      </div>
+
+      <div className={styles.cardContent}>
+        <h3 className={styles.title}>{title}</h3>
+        <p className={styles.description}>{description}</p>
+        
+        {/* Core Features */}
+        {features && features.length > 0 && (
+          <ul className={styles.features}>
+            {features.map((feat, id) => (
+              <li key={id} className={styles.featureItem}>
+                <CheckCircle size={13} className={styles.checkIcon} />
+                <span>{feat}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className={styles.skills}>
+          {skills.map((skill, id) => (
+            <span key={id} className={styles.skill}>
+              {skill}
+            </span>
+          ))}
+        </div>
+
+        <div className={styles.links}>
+          {demo && (
+            <a href={demo} target="_blank" rel="noopener noreferrer" className={`${styles.link} ${styles.linkPrimary}`}>
+              <ExternalLink size={15} />
+              <span>Live Demo</span>
+            </a>
+          )}
+          <a href={source} target="_blank" rel="noopener noreferrer" className={styles.link}>
+            <Github size={15} />
+            <span>GitHub</span>
+          </a>
+        </div>
       </div>
     </div>
   );

@@ -1,9 +1,10 @@
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Projects.module.css";
 import projects from "../../data/projects.json";
 import { ProjectCard } from "./ProjectCard";
 
-const categories = ["All", "UI/UX", "Frontend", "Backend", "Fullstack"];
+const categories = ["All", "AI / ML", "Systems", "Fullstack", "Research"];
 
 export const Projects = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -11,15 +12,22 @@ export const Projects = () => {
   const filteredProjects =
     selectedCategory === "All"
       ? projects
-      : projects.filter((project) =>
-          project.category?.toLowerCase() === selectedCategory.toLowerCase()
+      : projects.filter(
+          (project) => project.category.toLowerCase() === selectedCategory.toLowerCase()
         );
 
   return (
     <section className={styles.container} id="projects">
-      <h2 className={styles.title}>Projects</h2>
+      <motion.h2 
+        className={styles.title}
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+        Featured Projects
+      </motion.h2>
 
-      {/* Category Filters */}
       <div className={styles.categoryFilters}>
         {categories.map((category) => (
           <button
@@ -34,12 +42,22 @@ export const Projects = () => {
         ))}
       </div>
 
-      {/* Project Cards */}
-      <div className={styles.projects}>
-        {filteredProjects.map((project, id) => (
-          <ProjectCard key={id} project={project} />
-        ))}
-      </div>
+      <motion.div layout className={styles.projects}>
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((project) => (
+            <motion.div
+              key={project.title}
+              layout
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.4 }}
+            >
+              <ProjectCard project={project} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
     </section>
   );
 };

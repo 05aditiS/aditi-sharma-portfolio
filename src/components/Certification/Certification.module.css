@@ -1,120 +1,101 @@
 @import "../../vars.css";
 
 .container {
-  padding: 80px 10%;
-  background-color: var(--color-primary-dark);
-  color: var(--color-text);
+  padding: 6rem 10% 4rem;
   position: relative;
+  z-index: 1;
 }
 
 .title {
-  font-size: 48px;
-  font-weight: 700;
-  margin-bottom: 60px;
-  background: linear-gradient(90deg, #ffffff, #c3d2ff);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 3.5rem;
+  text-align: center;
+  background: var(--color-accent-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.timeline {
-  position: relative;
-  margin: 0 auto;
-  padding: 0 20px;
-  max-width: 1000px;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
 }
 
 .card {
-  position: relative;
-  width: 100%;
-  padding: 20px 30px;
-  margin-bottom: 40px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  animation: fadeUp 0.8s ease both;
-  transition: transform 0.3s ease;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: all var(--transition-speed) ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
 .card:hover {
-  transform: scale(1.02);
-  border-color: #576cbc;
-  box-shadow: 0 0 12px #576cbc44;
+  box-shadow: 0 10px 30px rgba(167, 139, 250, 0.05);
 }
 
-.card::before {
-  content: "";
-  position: absolute;
-  top: 20px;
-  left: -10px;
-  width: 20px;
-  height: 20px;
-  background-color: #576cbc;
-  border-radius: 50%;
-  border: 2px solid white;
+.iconWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(167, 139, 250, 0.1);
+  color: var(--color-accent-violet);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.left {
-  margin-left: 0;
-}
-
-.right {
-  margin-left: auto;
-}
-
-.content h3 {
-  font-size: 20px;
-  margin-bottom: 5px;
-}
-
-.content p {
-  font-size: 16px;
-  color: #cccccc;
-  margin-bottom: 10px;
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .year {
-  font-size: 14px;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #aaa;
-  margin-bottom: 6px;
-  display: block;
+  color: var(--color-accent-blue);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-primary);
+}
+
+.org {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
 }
 
 .viewBtn {
-  display: inline-block;
-  padding: 6px 14px;
-  background-color: #576cbc;
-  color: white;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent-violet);
   text-decoration: none;
-  border-radius: 8px;
-  font-size: 14px;
-  transition: background 0.3s ease;
+  transition: color var(--transition-speed);
 }
 
 .viewBtn:hover {
-  background-color: #3e4f98;
+  color: var(--color-text-primary);
 }
 
-/* Animations */
-@keyframes fadeUp {
-  from {
-    transform: translateY(30px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0px);
-    opacity: 1;
-  }
-}
-
-/* Responsive */
-@media screen and (max-width: 768px) {
-  .timeline {
-    padding: 0;
-  }
-
-  .card {
-    margin-left: 0 !important;
+@media (max-width: 1024px) {
+  .container {
+    padding: 6rem 5% 4rem;
   }
 }

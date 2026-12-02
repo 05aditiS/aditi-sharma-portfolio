@@ -3,6 +3,105 @@
 .App {
   background-color: var(--color-bg);
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Loader Screen Styles */
+.loaderContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #09090B;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.loaderContent {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loaderLogo {
+  font-family: var(--font-outfit);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.loaderSubtitle {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.spinnerWrapper {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--color-accent-violet);
+  border-radius: 50%;
+}
+
+/* Scroll Progress Bar */
+.progressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-accent-gradient);
+  transform-origin: 0%;
+  z-index: 10001;
+}
+
+/* Back To Top Button */
+.backToTop {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 999;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.backToTop:hover {
+  border-color: var(--color-accent-violet);
+  color: var(--color-accent-violet);
+  box-shadow: 0 8px 30px rgba(167, 139, 250, 0.2);
+}
+
+@media screen and (max-width: 830px) {
+  .backToTop {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
 }

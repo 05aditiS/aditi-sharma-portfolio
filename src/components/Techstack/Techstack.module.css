@@ -1,133 +1,99 @@
 @import "../../vars.css";
 
 .container {
-  padding: 80px 10%;
-  background-color: var(--color-bg);
-  text-align: center;
+  padding: 6rem 10% 4rem;
+  position: relative;
+  z-index: 1;
 }
 
 .title {
-  font-size: 48px;
-  font-weight: 700;
-  margin-bottom: 48px;
-  text-align: left; /* Align left */
-  background: linear-gradient(90deg, #ffffff, #b0c9ff);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 3.5rem;
+  text-align: center;
+  background: var(--color-accent-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: slideDown 1s ease;
 }
 
 .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  transition: all var(--transition-speed) ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card:hover {
+  box-shadow: 0 10px 30px rgba(167, 139, 250, 0.05);
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1rem;
+}
+
+.iconWrapper {
+  color: var(--color-accent-violet);
+  background: rgba(167, 139, 250, 0.1);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.categoryHeader h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.skillsList {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  
-  gap: 28px;
+  gap: 0.75rem;
 }
 
-/* Glassmorphism card with gradient edge */
-.card {
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
-  padding: 20px 28px;
-  width: 140px;
-  height: 160px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s ease;
-  animation: zoomIn 0.6s ease forwards;
-  transition: all 0.3s ease;
-}
-
-/* Gradient border effect using ::before pseudo-element */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  z-index: -1;
-  background: linear-gradient(135deg, #89f7fe, #66a6ff);
-  border-radius: inherit;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  -webkit-mask-composite: destination-out;
-}
-
-.card:hover {
-  transform: scale(1.05);
-}
-
-.icon {
-  width: 50px;
-  height: 50px;
-  margin-bottom: 12px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4));
-  transition: all 0.3s ease;
-}
-
-.card span {
-  font-size: 16px;
+.skillBadge {
+  font-size: 0.85rem;
   font-weight: 500;
-  color: var(--color-text);
-  letter-spacing: 0.5px;
+  color: var(--color-text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
 }
 
-/* Animations */
-@keyframes slideDown {
-  from {
-    transform: translateY(-20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0px);
-    opacity: 1;
-  }
+.skillBadge:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--color-border-hover);
+  color: var(--color-text-primary);
+  transform: translateY(-1px);
 }
 
-@keyframes zoomIn {
-  from {
-    transform: scale(0.85);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
+@media screen and (max-width: 1024px) {
+  .container {
+    padding: 6rem 5% 4rem;
   }
 }
 
-/* Responsive adjustments */
-@media screen and (max-width: 768px) {
-  .card {
-    width: 120px;
-    height: 140px;
+@media screen and (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
   }
-
-  .icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .title {
-    font-size: 36px;
-  }
-
-  .card span {
-    font-size: 14px;
-  }
-}
-.card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 12px #576cbc, 0 0 24px #576cbc55;
-  border: 1.5px solid #576cbc;
-}
-.card:hover .icon {
-  filter: drop-shadow(0 0 6px #576cbc);
 }

@@ -1,29 +1,67 @@
 [
   {
-    "title": "Blogify",
-    "imageSrc": "projects/project.png",
-    "description": "A blogging website built with Node.js, Express, and EJS, where users can write and post blogs, enhanced with smooth CSS animations for an engaging experience.",
-    "skills": ["React", "Express", "Node"],
-    "demo": "https://www.example.com",
-    "source": "https://github.com/05aditiS/Blogify.git",
+    "title": "Generative Model for Molecular Drug Discovery",
+    "description": "An end-to-end SMILES-to-molecule generation pipeline for drug discovery processing 21,000+ compounds. Trained a PyTorch LSTM model achieving 81% molecular validity, 98% novelty, and automating molecule evaluation on Google Colab.",
+    "skills": ["Python", "PyTorch", "LSTM", "Generative AI", "SMILES", "NumPy"],
+    "features": [
+      "End-to-end SMILES processing of 21,000+ compounds, reducing manual prep effort by 60%",
+      "Achieved 81% molecular validity and 98% novelty in generation runs",
+      "Automated large-scale molecule evaluation enabling batch analysis of 10k+ molecules/run"
+    ],
+    "demo": "",
+    "source": "https://github.com/05aditiS",
+    "category": "AI / ML"
+  },
+  {
+    "title": "Custom Linux-Based Operating System",
+    "description": "A lightweight Linux distribution engineered from source. Optimizes kernel configurations and initramfs routines to achieve a rapid 8-second boot time on QEMU virtualized environments.",
+    "skills": ["C", "Linux Kernel", "initramfs", "Process Management", "QEMU"],
+    "features": [
+      "Custom init system (PID 1) in C to mount virtual filesystems and supervise system processes",
+      "Lightweight command shell utilizing the fork-exec process model",
+      "Highly optimized kernel configuration achieving a fast 8-second boot"
+    ],
+    "demo": "",
+    "source": "https://github.com/05aditiS",
+    "category": "Systems"
+  },
+  {
+    "title": "Trovia",
+    "description": "A peer-to-peer rental platform designed to enable secure item rentals between users. Includes robust role-based features and responsive UI layout.",
+    "skills": ["React", "Node.js", "Express", "PostgreSQL", "JWT", "Google OAuth"],
+    "features": [
+      "Secure JWT authentication combined with Google OAuth sign-in flow",
+      "Role-based access features for managing rental listings, bookings, and payments",
+      "Highly responsive modern user interface built using clean design principles"
+    ],
+    "demo": "",
+    "source": "https://github.com/05aditiS",
     "category": "Fullstack"
   },
   {
-    "title": "Apple-clone",
-    "imageSrc": "projects/project.png",
-    "description": "An Apple website clone built with modern web technologies, replicating Apple’s sleek design and smooth user experience.",
-    "skills": ["React", "Three.js"],
-    "demo": "https://www.example.com",
-    "source": "https://github.com/05aditiS/apple-clone.git",
-    "category": "Frontend"
+    "title": "Explainable Multimodal Counterfeit Currency Detection",
+    "description": "An explainable multimodal system for counterfeit currency detection. Integrates computer vision and OCR-based feature extraction to combine visual and textual cues for classification decisions.",
+    "skills": ["Python", "OpenCV", "OCR", "Image Processing", "Explainable AI"],
+    "features": [
+      "Feature fusion strategy combining visual patterns and OCR-extracted textual cues",
+      "Incorporated explainability methods to support transparent and interpretable classification",
+      "Comprehensive augmentation and preprocessing pipeline to improve model robustness"
+    ],
+    "demo": "",
+    "source": "https://github.com/05aditiS",
+    "category": "Research"
   },
   {
-    "title": "LexVision",
-    "imageSrc": "projects/project.png",
-    "description": "LexVision is a legal-tech project designed to simplify law through accessible tools, research, and innovative digital solutions.",
-    "skills": ["Figma"],
-    "demo": "https://www.example.com",
-    "source": "https://www.figma.com/design/QahgQoxdJwAE2AaXto4IXJ/LexVision?node-id=0-1&p=f&t=a4met8cIOvYzxjty-0",
-    "category": "UI/UX"
+    "title": "TrustFedAvg-v2 Framework",
+    "description": "A trust-aware federated learning framework for privacy-preserving Parkinson's disease detection. Combines trust-based client scoring with MAD-based outlier detection to defend against Byzantine updates.",
+    "skills": ["Federated Learning", "Healthcare AI", "Python", "Security", "Classification"],
+    "features": [
+      "Defends against malicious client updates under 4 Byzantine attack scenarios",
+      "Evaluated using 3 multimodal classifiers across 3 healthcare datasets against 7 aggregation methods",
+      "Rigorous 10-seed statistical validation for client trust scoring and aggregation"
+    ],
+    "demo": "",
+    "source": "https://github.com/05aditiS",
+    "category": "Research"
   }
 ]

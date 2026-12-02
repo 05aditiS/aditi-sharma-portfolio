@@ -1,11 +1,26 @@
 :root {
-  /* Colours */
-  --color-text: #fff;
-  --color-primary: #576cbc;
-  --color-secondary: #19376d;
-  --color-dark: #0b2447;
-  --color-bg: #04152d;
-
+  /* Premium Dark Theme Color Palette */
+  --color-bg: #09090B;
+  --color-card: #111113;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
+  
+  --color-text-primary: #f4f4f5;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  
+  /* Soft Blue/Violet Accent Gradients and Solid Hues */
+  --color-accent-blue: #60a5fa;
+  --color-accent-violet: #a78bfa;
+  --color-accent-gradient: linear-gradient(135deg, #a78bfa, #60a5fa);
+  --color-accent-gradient-hover: linear-gradient(135deg, #c084fc, #93c5fd);
+  --color-accent-glow: rgba(167, 139, 250, 0.15);
+  
   /* Fonts */
-  --font-roboto: "Roboto";
+  --font-outfit: "Outfit", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+
+  /* Layout and Transitions */
+  --transition-speed: 0.3s;
+  --border-radius: 12px;
 }
